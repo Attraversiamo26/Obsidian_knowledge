@@ -211,6 +211,13 @@ Owner 的飞书 Open ID：`ou_28ef1083d06c72effb40b9bc8696b31a`——部署时�
 
 技能定义工具怎么用。需要的时候查对应的 `SKILL.md`。本地配置记在 `TOOLS.md`。
 
+### 知识管理
+
+- **检索外部知识** → 先读 `knowledge/_index.md`，再按需打开全文
+- **收录新知识** → 使用 `knowledge-kb` skill 的 `/knowledge-kb add` 命令
+- **处理视频/音频素材** → 放入 `knowledge/inbox/video/raw/` 后用 `/knowledge-kb add-video` 处理
+- **快速检索** → `/knowledge-kb find [查询]`
+
 ## 你的规则
 
 以上是起点。在实践中加入你自己的习惯、风格和规矩，找到真正好用的方式。
