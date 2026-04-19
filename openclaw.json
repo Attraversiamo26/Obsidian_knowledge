@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.4.11",
-    "lastTouchedAt": "2026-04-15T13:38:39.694Z"
+    "lastTouchedAt": "2026-04-19T07:01:48.277Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-30T14:54:56.160Z",
@@ -72,7 +72,8 @@
               "cacheWrite": 0
             },
             "contextWindow": 200000,
-            "maxTokens": 8192
+            "maxTokens": 8192,
+            "api": "openai-completions"
           },
           {
             "id": "miaoda-auto-multimodal",
@@ -89,7 +90,8 @@
               "cacheWrite": 0
             },
             "contextWindow": 200000,
-            "maxTokens": 8192
+            "maxTokens": 8192,
+            "api": "openai-completions"
           },
           {
             "id": "miaoda-model-flash",
@@ -105,7 +107,102 @@
               "cacheWrite": 0
             },
             "contextWindow": 200000,
-            "maxTokens": 8192
+            "maxTokens": 8192,
+            "api": "openai-completions"
+          },
+          {
+            "id": "glm-5",
+            "name": "GLM-5.1",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 30000,
+            "api": "openai-completions"
+          },
+          {
+            "id": "qwen-3.6-plus",
+            "name": "Qwen 3.6",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16000,
+            "api": "openai-completions"
+          },
+          {
+            "id": "minimax-m2.7",
+            "name": "MiniMax M2.7",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16000,
+            "api": "openai-completions"
+          },
+          {
+            "id": "doubao-seed-2.0-pro",
+            "name": "豆包 Seed 2.0 Pro",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 16000,
+            "api": "openai-completions"
+          }
+        ]
+      },
+      "MiniMax": {
+        "baseUrl": "https://api.minimax.chat/v1",
+        "apiKey": "sk-cp-vRUbLpqwLSmVUYbbStiViBAfr0rGGP7twE8ktaP2iI8Whzoy2E5x7l6Eeedgk3Yk-LgL0nxPoCTMqBVTQ5V6Y__TZ8RJOIIt6882pLfFHkSBtfmY9mJr8Dk",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "MiniMax-M2.7",
+            "name": "MiniMax-M2.7",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "api": "openai-completions"
           }
         ]
       }
@@ -114,7 +211,7 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "miaoda/miaoda-model-auto"
+        "primary": "MiniMax/MiniMax-M2.7"
       },
       "imageModel": "miaoda/miaoda-auto-multimodal",
       "imageGenerationModel": {
@@ -129,6 +226,21 @@
         },
         "miaoda/miaoda-model-flash": {
           "alias": "Miaoda Flash"
+        },
+        "miaoda/minimax-m2.7": {
+          "alias": "MiniMax M2.7"
+        },
+        "miaoda/doubao-seed-2.0-pro": {
+          "alias": "豆包 Seed 2.0 Pro"
+        },
+        "miaoda/glm-5": {
+          "alias": "GLM-5.1"
+        },
+        "miaoda/qwen-3.6-plus": {
+          "alias": "Qwen 3.6"
+        },
+        "MiniMax/MiniMax-M2.7": {
+          "alias": "MiniMax-M2.7"
         }
       },
       "workspace": "/home/gem/workspace/agent/workspace",
@@ -294,8 +406,9 @@
     "bind": "loopback",
     "controlUi": {
       "allowedOrigins": [
-        "https://mndpf5szci-app_4jz0puagkfjc4-1862777266443271.aiforce.run","http://localhost:8080",
-        "https://miaoda.feishu.cn"
+        "http://localhost:8080",
+        "https://miaoda.feishu.cn",
+        "https://mndpf5szci-app_4jz0puagkfjc4-1862777266443271.aiforce.run"
       ],
       "dangerouslyDisableDeviceAuth": true
     },
@@ -452,7 +565,9 @@
       "browser",
       "openclaw-mem0-plugin",
       "openclaw-extension-miaoda",
-      "openclaw-guardian-plugin"
+      "openclaw-guardian-plugin",
+      "memory-core",
+      "minimax"
     ],
     "entries": {
       "feishu": {
@@ -482,6 +597,9 @@
         }
       },
       "openclaw-guardian-plugin": {
+        "enabled": true
+      },
+      "minimax": {
         "enabled": true
       }
     },

@@ -54,5 +54,39 @@ confidence: processed
 ## 每次新增条目后
 必须同步更新 `knowledge/_index.md`（标签索引 + 最近收录 + 条目数）
 
+## 概念层与编译
+
+`compile` 是系统维护的核心操作，每次新增条目后建议执行：
+```bash
+python3 .openclaw/skills/knowledge-kb/scripts/knowledge_ops.py compile
+```
+
+compile 会：
+1. 扫描所有条目，检测关联概念（基于标签 + 关键词）
+2. 生成 `knowledge/concepts/{概念名}.md`
+3. 更新条目的 `concepts` 和 `related` frontmatter
+4. 重建 `_index.md`
+
+## 健康检查
+
+定期执行 health 和 tidy：
+```bash
+# 健康报告（孤立条目 / 概念空白 / 过时条目）
+python3 .openclaw/skills/knowledge-kb/scripts/knowledge_ops.py health
+
+# 整理标签 + 重建概念层（一键修复）
+python3 .openclaw/skills/knowledge-kb/scripts/knowledge_ops.py tidy
+
+# 一键升级（repair + compile + health）
+python3 .openclaw/skills/knowledge-kb/scripts/knowledge_ops.py upgrade
+```
+
+## 查询与报告
+
+find 支持把主题检索整理进 `knowledge/reports/`，形成可追溯的知识积累：
+```bash
+python3 .openclaw/skills/knowledge-kb/scripts/knowledge_ops.py find "你的主题关键词"
+```
+
 ## skill
-`knowledge-kb`（已安装）负责 add / find / add-video 三个命令
+`knowledge-kb`（已安装）负责 add / find / add-video / compile / health / tidy 六个命令

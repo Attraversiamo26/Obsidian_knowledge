@@ -2,10 +2,12 @@
 date: 2026-04-19
 source: 内部配置
 source_type: note
-source_url: ""
+source_url: ''
 tags:
-  - 系统配置
-  - knowledge模块
+- 系统配置
+- knowledge模块
+concepts: []
+related: []
 confidence: processed
 ---
 # knowledge 模块接入说明

@@ -1055,7 +1055,7 @@
   },
   "agent:main:main": {
     "sessionId": "f6c66ad6-915a-40a2-90e6-3e247b7f749d",
-    "updatedAt": 1776583730817,
+    "updatedAt": 1776585907991,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -1550,7 +1550,7 @@
       "version": 0
     },
     "status": "running",
-    "startedAt": 1776583730794,
+    "startedAt": 1776585907899,
     "fallbackNoticeSelectedModel": "minimax/MiniMax-M2.7",
     "fallbackNoticeActiveModel": "MiniMax/MiniMax-M2.7",
     "fallbackNoticeReason": "selected model unavailable",
@@ -1559,7 +1559,7 @@
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1776583444321,
+      "generatedAt": 1776585697180,
       "sessionId": "f6c66ad6-915a-40a2-90e6-3e247b7f749d",
       "sessionKey": "agent:main:main",
       "provider": "minimax",
